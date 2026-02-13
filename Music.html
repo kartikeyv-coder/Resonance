@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Music Player</title>
+
+    <link href="favicon.svg" rel="icon" type="image/svg+xml">
 
     <!-- fonts -->
 
@@ -16,6 +18,10 @@
     <!-- icon link -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,-25">
+
+
+
+
     <link rel="stylesheet" href="Music.css">
 </head>
 
@@ -28,9 +34,11 @@
             <span class="material-symbols-rounded">graphic_eq</span>
             <h1 class="title-lg">Music Player</h1>
         </div>
+
+            
         <div class="top-bar-actions">
-            <button class="btn-icon" data-playlist-toggler >
-                <span class="material-symbols-rounded" style="transform: translate(-550px,40px);">queue_music</span>
+            <button class="btn-icon" data-playlist-toggler>
+                <span class="material-symbols-rounded">queue_music</span>
             </button>
         </div>
     </div>
@@ -45,8 +53,7 @@
             <div class="player">
                 <div class="container">
                     <figure class="music-banner">
-                        <img src="at-peace.jpg" alt="" width="800" height="800" class="img-cover"
-                            data-player-banner>
+                        <img src="at-peace.jpg" alt="" width="800" height="800" class="img-cover" data-player-banner>
                     </figure>
 
                     <div class="music-content">
@@ -71,7 +78,7 @@
                                 <div class="duration-label wrapper">
                                     <span class="label-md" data-running-time>0:00</span>
 
-                                    <span class="label-md" data-running-time>1:00</span>
+                                    <span class="label-md" data-duration>1:00</span>
                                 </div>
                             </div>
 
@@ -123,43 +130,8 @@
             <!-- #Playlist -->
 
 
-            <div class="playlist active" data-playlist>
-
-                <ul class="music-list" data-music-list>
-
-                    <li>
-                        <button class="music-item" data-playlist-toggler data-playlist-item="0">
-                            <img src="Interstellar.avif" alt="Intersellar music" width="800" height="800"
-                                class="img-cover">
-
-                            <div class="item-icon">
-                                <span class="material-symbol-rounded">equalizer</span>
-                            </div>
-                        </button>
-                    </li>
-                               <li>
-                        <button class="music-item" data-playlist-toggler data-playlist-item="0">
-                            <img src="Winning.jpg" alt="Intersellar music" width="800" height="800"
-                                class="img-cover">
-
-                            <div class="item-icon">
-                                <span class="material-symbol-rounded">equalizer</span>
-                            </div>
-                        </button>
-                    </li>           <li>
-                        <button class="music-item" data-playlist-toggler data-playlist-item="0">
-                            <img src="search.jpg" alt="Intersellar music" width="800" height="800"
-                                class="img-cover">
-
-                            <div class="item-icon">
-                                <span class="material-symbol-rounded">equalizer</span>
-                            </div>
-                        </button>
-                    </li>
-                </ul>
-
-
-
+            <div class="playlist" data-playlist>
+                <ul class="music-list" data-music-list></ul>
             </div>
 
             <div class="overlay" data-playlist-toggler data-overlay></div>
@@ -168,13 +140,7 @@
     </main>
 
 
-
-
-
-
-
-
-    <script src="Music.js"></script>
+    <script type="module" src="Music.js"></script>
 </body>
 
 </html>

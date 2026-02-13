@@ -1,0 +1,38 @@
+[
+    {
+        "backgroundImage": "at-peace.jpg",
+        "posterUrl": "at-peace.jpg",
+        "title": "At-peace",
+        "album": "At peace",
+        "year": 2025,
+        "artist": "karan Aujla x Ikky",
+        "musicPath": "./Songs/At Peace.mp3"
+    },
+    {
+        "backgroundImage": "Interstellar.jpg",
+        "posterUrl": "Interstellar.avif",
+        "title": "InterStellar Title Song",
+        "album": "InterStellar Title Song",
+        "year": 2014,
+        "artist": "Paul_C._Schmidt",
+        "musicPath": "./Songs/Paul_C._Schmidt_-_Interstellar_Main_Theme_(mp3.pm).mp3"
+    },
+    {
+        "backgroundImage": "Winning.jpg",
+        "posterUrl": "Winning.jpg",
+        "title": "Winning Speech",
+        "album": "Winning Speech",
+        "year": 2024,
+        "artist": "Karna Aujla",
+        "musicPath": "./Songs/Winning Speech.mp3"
+    },
+    {
+        "backgroundImage": "Serach.jpg",
+        "posterUrl": "Search.jpg",
+        "title": "The Search",
+        "album": "The Search",
+        "year": 2019,
+        "artist": "NFVEVO",
+        "musicPath": "./Songs/NF_-_The_Search_CeeNaija.com_.mp3"
+    }
+]
