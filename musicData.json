@@ -34,5 +34,14 @@
         "year": 2019,
         "artist": "NFVEVO",
         "musicPath": "./Songs/NF_-_The_Search_CeeNaija.com_.mp3"
+    },
+    {
+        "backgroundImage": "Pablo.jpg",
+        "posterUrl": "Pablo.jpg",
+        "title": "Pablo",
+        "album": "Champagne Talk",
+        "year" : "2023",
+        "artist" : "king",
+        "musicPath" : "./Songs/PABLO -KING.mp3"
     }
 ]

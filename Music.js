@@ -11,7 +11,7 @@ fetch("musicData.json")
         musicData = data;
         renderPlaylist();
         attachPlaylistEvents();
-        loadSong(0);
+        loadSong(Math.floor(Math.random() * 3 + 1));
     });
 
 function renderPlaylist() {
@@ -24,6 +24,7 @@ function renderPlaylist() {
                 <img src="${song.posterUrl}" class="img-cover">
                 <div class="item-icon">
                     <span class="material-symbol-rounded">equalizer</span>
+                    
                 </div>
             </button>
         </li>`;
@@ -91,7 +92,7 @@ const playBtn = document.querySelector("[data-play-btn]");
 
 function PlayMusic() {
     if (audioSource.paused) {
-        //  audioSource.play();
+        audioSource.play();
         playBtn.classList.add("active");
         playInterval = setInterval(updateRunningTime, 500);
         musicEnd();
@@ -132,13 +133,13 @@ const ranges = document.querySelector("[data-range]");
 const rangefill = document.querySelector("[data-range-fill]");
 
 function durationRange() {
-   let element = this || ranges[0];
+    let element = this || ranges;
 
-   const rangeValue = (element.value / element.max) * 100;
-   element.nextElementSibling.style.width = `${rangeValue}%`
+    const rangeValue = (element.value / element.max) * 100;
+    element.nextElementSibling.style.width = `${rangeValue}%`;
 }
 
-addEventListener(ranges,"input", durationRange);
+ranges.addEventListener("input", durationRange);
 
 
 /**
@@ -148,27 +149,27 @@ addEventListener(ranges,"input", durationRange);
  */
 
 
-function seek(){
+function seek() {
     audioSource.currentTime = SongsSeekRange.value;
     playerRunningTime.textContent = TimeCode(SongsSeekRange.value);
 }
 
-SongsSeekRange.addEventListener("input",seek);
+SongsSeekRange.addEventListener("input", seek);
 
 
 /**
  * End Music
  */
 
- function musicEnd(){
-    if(audioSource.ended){
+function musicEnd() {
+    if (audioSource.ended) {
         playBtn.classList.remove("active");
-        audioSource.currentTime = 0 ;
+        audioSource.currentTime = 0;
         SongsSeekRange.value = audioSource.currentTime;
         playerRunningTime.textContent = TimeCode(audioSource.currentTime);
         durationRange();
     }
- } 
+}
 
 
 /**
@@ -178,15 +179,21 @@ SongsSeekRange.addEventListener("input",seek);
 
 const playerskipnextbtn = document.querySelector("[data-skip-next]");
 
-function skipNext(){
+function skipNext() {
     lastPlayedMusic = currentMusic;
-    currentMusic >= musicData.length - 1 ? currentMusic = 0 : currentMusic++;
-
+    if (isshuffleMusic) {
+        shuffleMusic()
+    }
+    else {
+        currentMusic >= musicData.length - 1 ? currentMusic = 0 : currentMusic++;
+    }
     attachPlaylistEvents();
     renderPlaylist();
+    loadSong(currentMusic);
+
 }
 
-playerskipnextbtn.addEventListener("click",skipNext);
+playerskipnextbtn.addEventListener("click", skipNext);
 
 
 /**
@@ -195,15 +202,22 @@ playerskipnextbtn.addEventListener("click",skipNext);
 
 const playerprevnextbtn = document.querySelector("[data-skip-prev]");
 
-function skipPrev(){
+function skipPrev() {
     lastPlayedMusic = currentMusic;
-    currentMusic <=0 ? currentMusic = musicData.length-1: currentMusic--;
-
+    if (isshuffleMusic) {
+        shuffleMusic()
+    }
+    else {
+        currentMusic <= 0 ? currentMusic = musicData.length - 1 : currentMusic--;
+    }
     attachPlaylistEvents();
+
     renderPlaylist();
+    loadSong(currentMusic);
+
 }
 
-playerskipnextbtn.addEventListener("click",skipPrev);
+playerprevnextbtn.addEventListener("click", skipPrev);
 
 
 /**
@@ -216,3 +230,77 @@ const shuffleMusic = () => currentMusic = randomMusic();
 
 const shuffleBtn = document.querySelector("[data-shuffle]");
 
+let isshuffleMusic = false;
+
+function shuffle() {
+    shuffleBtn.classList.toggle("active");
+    isshuffleMusic = isshuffleMusic ? false : true;
+}
+
+shuffleBtn.addEventListener("click", shuffle);
+
+/**
+ * Repeat music that have been played
+ */
+
+const repeatbtn = document.querySelector("[data-repeat]");
+
+function repeat() {
+    if (!audioSource.loop) {
+        audioSource.loop = true;
+        this.classList.add("active");
+    }
+    else {
+        audioSource.loop = false;
+        this.classList.remove("active");
+    }
+}
+
+repeatbtn.addEventListener("click", repeat);
+
+
+
+/**
+ * music Volume up and down btn
+ * 
+ * increase the volume and decreasing the volunme 
+ */
+
+
+
+const volumeRange = document.querySelector("[data-volume]");
+const volumeBtn = document.querySelector("[data-volume-btn]");
+
+function changeVolume() {
+    audioSource.volume = volumeRange.value;
+    audioSource.muted = false;
+
+    if (audioSource.volume <= 0.1) {
+        volumeBtn.children[0].textContent = "volume_mute";
+    }
+    else if (audioSource.volume <= 0.5) {
+        volumeBtn.children[0].textContent = "volume_down";
+    }
+    else {
+        volumeBtn.children[0].textContent = "volume_up";
+    }
+
+}
+
+volumeRange.addEventListener("input", changeVolume);
+
+/**
+ * Mute the music 
+ */
+
+function muteVolume() {
+    if (!audioSource.muted) {
+        audioSource.muted = true;
+        volumeBtn.children[0].textContent = "volume_off";
+    }
+    else {
+        changeVolume();
+    }
+}
+
+volumeBtn.addEventListener("click", muteVolume);
